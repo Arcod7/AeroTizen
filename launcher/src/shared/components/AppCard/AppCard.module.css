@@ -6,7 +6,9 @@
   align-items: center;
   justify-content: center;
   transform: translateZ(0);
-  transition: transform var(--motion-duration-focus) ease-out;
+  transition:
+    transform var(--motion-duration-focus) ease-out,
+    opacity var(--motion-duration-focus) ease-out;
 }
 
 .home {
@@ -17,6 +19,7 @@
   border-radius: var(--home-card-radius, 10px);
   background: var(--app-background, var(--app-placeholder-surface));
   box-shadow: var(--home-card-shadow, none);
+  opacity: var(--home-card-unfocused-opacity, 0.78);
 
   &::after {
     content: "";
@@ -31,6 +34,7 @@
   }
 
   &[data-focused="true"] {
+    opacity: 1;
     transform: translateZ(0) var(--home-card-focus-transform, scale(1.035));
     box-shadow: var(--home-card-focus-shadow);
     z-index: 2;
@@ -46,6 +50,7 @@
 
   &[data-moving="true"] {
     overflow: visible;
+    opacity: 1;
     box-shadow: var(--home-card-move-shadow);
 
     &:not([data-focused="true"]) {
