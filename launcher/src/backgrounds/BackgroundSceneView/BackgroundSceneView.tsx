@@ -68,6 +68,19 @@ export const BackgroundSceneView = ({ scene, speed, webGL, reportWebGL, performa
       return performanceMode ? null : <WebGLParticleCanvas kind={scene.kind} speed={speed} reportWebGL={reportWebGL} />;
     case "stage":
       return performanceMode ? null : <StageBackground speed={speed} reportWebGL={reportWebGL} />;
+    case "photo":
+      return (
+        <div
+          data-background-photo
+          style={{
+            position: "absolute",
+            inset: 0,
+            backgroundImage: `url("${scene.photo}")`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        />
+      );
     default:
       return null;
   }

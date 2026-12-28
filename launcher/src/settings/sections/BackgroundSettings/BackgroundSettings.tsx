@@ -34,6 +34,9 @@ const getInitialCategory = (settings: SettingsSectionProps["settings"], selected
   if (settings.weatherPhoto) {
     return "photo";
   }
+  if (selected?.anim === "photo") {
+    return "photo";
+  }
   if (selected?.anim) {
     return "animated";
   }
@@ -61,7 +64,12 @@ export const BackgroundSettings = ({ settings, actions, config, backgrounds: lis
 
   const swatches = (isAnimated: boolean) => {
     return list
-      .filter((background) => Boolean(background.anim) === isAnimated && (!background.requiresWebGL || webGL !== false))
+      .filter(
+        (background) =>
+          background.anim !== "photo" &&
+          Boolean(background.anim) === isAnimated &&
+          (!background.requiresWebGL || webGL !== false),
+      )
       .map((background) => {
         const solid = background.id === "custom";
         const gradient = background.id === "custom-gradient";
@@ -97,6 +105,19 @@ export const BackgroundSettings = ({ settings, actions, config, backgrounds: lis
       });
   };
 
+  const photoSwatches = () =>
+    list
+      .filter((background) => background.anim === "photo")
+      .map((background) => (
+        <WallpaperSwatch
+          key={background.id}
+          background={background}
+          hidden={false}
+          selected={!settings.weatherPhoto && background.id === settings.background}
+          onSelect={() => actions.setBackground(background.id)}
+        />
+      ));
+
   return (
     <>
       <SettingsField title={t("wallpaper.type")} topAligned>
@@ -112,7 +133,12 @@ export const BackgroundSettings = ({ settings, actions, config, backgrounds: lis
           }}
         />
       </SettingsField>
-      {show("photo") && <SettingsHint class={styles.hint}>{t("wallpaper.photoHint")}</SettingsHint>}
+      <SettingsSection title={t("wallpaper.photos")} hidden={!show("photo")}>
+        <SettingsHint class={styles.hint}>{t("wallpaper.photoHint")}</SettingsHint>
+        <div id="bg-photo" class={styles.swatches}>
+          {photoSwatches()}
+        </div>
+      </SettingsSection>
       <SettingsSection title={t("wallpaper.animated")} hidden={!show("animated")}>
         {unavailable && <SettingsHint>{t("wallpaper.unavailable")}</SettingsHint>}
         <div id="bg-anim" class={styles.swatches}>

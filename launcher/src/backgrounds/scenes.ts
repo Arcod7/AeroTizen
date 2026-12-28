@@ -6,6 +6,8 @@ import { DEFAULT_CUSTOM_GRADIENT, gradientBackground } from "./gradients";
 export const blob = (color: string) => "radial-gradient(closest-side, " + color + ", rgba(0,0,0,0))";
 
 export const SCENES: readonly BackgroundScene[] = [
+  // custom photo
+  { id: "perso", anim: "photo", photo: "assets/custom/snowboard.jpg", base: "#0a0a0a" },
   // animated
   {
     id: "aurora",
@@ -277,6 +279,9 @@ export const preview = (b: BackgroundScene) => {
   }
   if (b.anim === "waves") {
     return "linear-gradient(180deg, transparent 60%, rgba(40,140,200,.35) 60%, rgba(10,60,100,.6) 100%)," + b.base;
+  }
+  if (b.anim === "photo") {
+    return 'center / cover no-repeat url("' + b.photo + '"), ' + b.base;
   }
   return b.base;
 };

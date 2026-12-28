@@ -15,6 +15,7 @@ export type BackgroundScene = Background & { readonly base: string; readonly gra
     | { readonly anim: "stars" | "waves" | "stripes" }
     | { readonly anim: "particles"; readonly kind: ParticleKind }
     | { readonly anim: "stage" }
+    | { readonly anim: "photo"; readonly photo: string }
   );
 
 export const needsWebGL = (scene: BackgroundScene): boolean =>
