@@ -9,8 +9,8 @@ import type { HomeEnvironment, HomeMenuChoice, HomeState, Page } from "../types"
 import { revealHorizontalItem } from "./horizontalScroll";
 import { createProgrammeMemory } from "./programmeMemory";
 
-const HEADER_KEYS = ["gear", "samsung-home-shortcut", "home-tab", "apps-tab"] as const;
-const CLOCK_FIRST_HEADER_KEYS = ["home-tab", "apps-tab", "gear", "samsung-home-shortcut"] as const;
+const HEADER_KEYS = ["gear", "samsung-home-shortcut", "home-tab"] as const;
+const CLOCK_FIRST_HEADER_KEYS = ["home-tab", "gear", "samsung-home-shortcut"] as const;
 // Reserve 16px for the focus outline beyond the 112px top and 80px bottom fades.
 const TOP_SCROLL_CLEARANCE = 128;
 const BOTTOM_SCROLL_CLEARANCE = 96;

@@ -62,16 +62,6 @@ export const HomeHeader = ({ env }: { env: HomeEnvironment }) => {
         >
           {t("home.home")}
         </HomeControl>
-        <HomeControl
-          env={env}
-          id="apps-tab"
-          controlKey="apps-tab"
-          className={styles.tab}
-          title={t("home.allApps")}
-          pressed={page === "apps"}
-        >
-          {t("home.allApps")}
-        </HomeControl>
       </nav>
       <HeaderStatus settings={env.settings} status={env.status} clock={env.runtime.clock} />
     </header>
