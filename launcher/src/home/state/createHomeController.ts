@@ -523,6 +523,7 @@ export const createHomeController = (
     buildRows: focus,
     refreshApps: focus,
     focus,
+    goHome: () => showPage("home"),
     blur() {
       cancelPress();
       update({ active: false, menu: null });

@@ -81,7 +81,7 @@ export const createLauncherApp = (
     if (document.hidden) {
       home?.bridge.blur();
     } else {
-      home?.bridge.focus();
+      home?.bridge.goHome();
       void updates.check();
     }
   };
