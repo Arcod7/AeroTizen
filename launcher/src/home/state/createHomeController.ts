@@ -9,8 +9,8 @@ import type { HomeEnvironment, HomeMenuChoice, HomeState, Page } from "../types"
 import { revealHorizontalItem } from "./horizontalScroll";
 import { createProgrammeMemory } from "./programmeMemory";
 
-const HEADER_KEYS = ["gear", "samsung-home-shortcut", "home-tab"] as const;
-const CLOCK_FIRST_HEADER_KEYS = ["home-tab", "gear", "samsung-home-shortcut"] as const;
+const HEADER_KEYS = ["gear", "apps-grid", "samsung-home-shortcut"] as const;
+const CLOCK_FIRST_HEADER_KEYS = ["gear", "apps-grid", "samsung-home-shortcut"] as const;
 // Reserve 16px for the focus outline beyond the 112px top and 80px bottom fades.
 const TOP_SCROLL_CLEARANCE = 128;
 const BOTTOM_SCROLL_CLEARANCE = 96;
@@ -34,7 +34,7 @@ const getSelectedKey = (rows: Rows, selected: string, started: boolean) => {
   if (rows.some((row) => row.includes(selected))) {
     return selected;
   }
-  return first || "home-tab";
+  return first || "gear";
 };
 
 const getScrollOffset = ({
@@ -97,7 +97,7 @@ const getVerticalColumn = ({
   getViewport(key: string): HTMLElement | null;
 }) => {
   if (target === 0) {
-    return rows[0].indexOf(page === "home" ? "home-tab" : "apps-tab");
+    return Math.max(0, rows[0].indexOf("apps-grid"));
   }
   if (row === 0) {
     return 0;
@@ -332,11 +332,15 @@ export const createHomeController = (
     update({ menu: null });
     focus();
   };
+  const firstKey = (page: Page) => {
+    const list = page === "apps" ? inventory.getSnapshot().apps.map((app) => app.id) : ids();
+    return list.length ? "app:" + list[0] : page === "apps" ? ADD_APPS_KEY : "gear";
+  };
   const showPage = (page: Page) => {
     navigated = true;
     cancelPress();
     endMove();
-    update({ page, appsEndOffset: 0, scroll: 0, menu: null, selected: page === "home" ? "home-tab" : "apps-tab" });
+    update({ page, appsEndOffset: 0, scroll: 0, menu: null, selected: firstKey(page) });
     focus();
   };
   const activate = (key: string) => {
@@ -349,8 +353,8 @@ export const createHomeController = (
       } else {
         runtime.homewatch.useSamsungHome();
       }
-    } else if (key === "home-tab" || key === "apps-tab") {
-      showPage(key === "home-tab" ? "home" : "apps");
+    } else if (key === "apps-grid") {
+      showPage(state.getSnapshot().page === "apps" ? "home" : "apps");
     } else if (key === "back-to-top") {
       select(ADD_APPS_KEY);
     } else if (key === ADD_APPS_KEY) {
