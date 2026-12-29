@@ -28,7 +28,7 @@ const homeLayouts = {
   cinema: {
     appArrangement: "scroll",
     backdropLookup: false,
-    belowFold: ["inputs"],
+    belowFold: [],
     dockInputsWhenSpaceAllows: false,
     labelKey: "appearance.cinemaLayout",
     main: ["apps"],
