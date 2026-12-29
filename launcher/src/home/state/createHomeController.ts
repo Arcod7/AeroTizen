@@ -84,7 +84,6 @@ const getVerticalColumn = ({
   row,
   target,
   selected,
-  page,
   nodes,
   getViewport,
 }: {
@@ -92,7 +91,6 @@ const getVerticalColumn = ({
   row: number;
   target: number;
   selected: string;
-  page: Page;
   nodes: ReadonlyMap<string, HTMLElement>;
   getViewport(key: string): HTMLElement | null;
 }) => {
@@ -484,7 +482,6 @@ export const createHomeController = (
             row,
             target,
             selected: current.selected,
-            page: current.page,
             nodes,
             getViewport: (key) => getScroller(key)?.viewport || null,
           });
