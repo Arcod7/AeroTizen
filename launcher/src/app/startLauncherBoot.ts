@@ -60,6 +60,10 @@ export const startLauncherBoot = (host: BootHost, runtime: BootRuntime, startup:
       refreshAppsOnReturn();
     }
   };
+  const onAppControl = () => {
+    refreshAppsOnReturn();
+    runtime.homeScreen?.goHome();
+  };
   const onInventory = () => {
     if (!settings.getSnapshot().homeInitialized) {
       settings.update({ home: apps.defaultHome() });
@@ -107,7 +111,7 @@ export const startLauncherBoot = (host: BootHost, runtime: BootRuntime, startup:
   };
   const dispose = () => {
     disposed = true;
-    host.removeEventListener("appcontrol", refreshAppsOnReturn);
+    host.removeEventListener("appcontrol", onAppControl);
     document.removeEventListener("visibilitychange", onVisibility);
     if (frame !== undefined) {
       host.cancelAnimationFrame(frame);
@@ -119,7 +123,7 @@ export const startLauncherBoot = (host: BootHost, runtime: BootRuntime, startup:
     unsubscribeSettings?.();
   };
 
-  host.addEventListener("appcontrol", refreshAppsOnReturn);
+  host.addEventListener("appcontrol", onAppControl);
   document.addEventListener("visibilitychange", onVisibility);
   try {
     startup.mark("settings-loaded");
